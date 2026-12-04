@@ -105,3 +105,7 @@ like are left to their own skills.
 
 ## Tags
 #documents #reading #pdf #word #epub #commonreading #provider
+
+## License
+
+Apache-2.0. Made by [emkay-voice](https://github.com/emkay-voice), maintained by Andreas Lorensen.
