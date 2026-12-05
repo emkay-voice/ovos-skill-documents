@@ -1,0 +1,23 @@
+{
+  "skill_id": "ovos-skill-documents.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-documents",
+  "package_name": "ovos-skill-documents",
+  "pip_spec": "ovos-skill-documents",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Dokumenter",
+  "description": "Leser opp dine egne dokumenter – tekst, Markdown, PDF, Word, OpenDocument, EPUB og HTML – fra mapper på enheten eller fra nettadresser.",
+  "examples": [
+    "les dokumentet ferieplaner",
+    "les dokumentene mine",
+    "les et dokument"
+  ],
+  "tags": [
+    "documents",
+    "reading",
+    "pdf",
+    "provider",
+    "common reading"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-documents/main/icon.png"
+}
