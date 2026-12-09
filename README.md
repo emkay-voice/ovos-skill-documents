@@ -1,4 +1,4 @@
-# <img src='icon.png' card_color='#3A86C8' width='50' height='50' style='vertical-align:bottom'/> Documents
+# <img src='https://raw.githubusercontent.com/emkay-voice/ovos-skill-documents/main/icon.png' card_color='#3A86C8' width='50' height='50' style='vertical-align:bottom'/> Documents
 
 Reads your own documents aloud: text files, Markdown, PDF, Word (.docx), OpenDocument (.odt), EPUB and HTML, from
 folders on the device and from urls.
