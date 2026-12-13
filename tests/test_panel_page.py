@@ -34,7 +34,7 @@ def test_the_page_speaks_every_language_the_skill_does():
     files = {p.parent.name: json.loads(p.read_text(encoding="utf-8"))
              for p in (ROOT / "locale").glob("*/controlpanel.json")}
     assert set(files) == {p.name for p in (ROOT / "locale").iterdir() if p.is_dir()}
-    keys = set(files["en-us"])
+    keys = set(files["en-US"])
     for lang, table in files.items():
         assert set(table) == keys, lang
         assert all(text.strip() for text in table.values()), lang
