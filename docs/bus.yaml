@@ -1,0 +1,64 @@
+# The bus messages this repo sends and hears – read by the Emkay technical manual
+# (emkay.ai/technical-manual), format: github.com/emkay-voice/design/blob/main/guide/bus.md
+
+emits:
+  ovos.common_reading.fetch_content.response:
+    when: answers with the text of the chosen item, in paragraphs
+    data: '{paragraphs}'
+  ovos.common_reading.pong:
+    when: answers common reading's ping – this provider is here
+    data: '{skill_id}'
+  ovos.common_reading.search.response:
+    when: answers a common-reading search with what this provider has
+    data: '{author, confidence, content_id, machine_translated, skill_id, source, title}'
+  ovos.common_reading.vocabulary:
+    when: announces the words its collections can be asked for by – at start, and when asked
+    data: '{remove, skill_id}'
+  ovos.documents.delete.response:
+    when: answers ovos.documents.delete
+    data: '{error}'
+  ovos.documents.list.response:
+    when: answers ovos.documents.list
+  ovos.documents.rename.response:
+    when: answers ovos.documents.rename
+    data: '{ok}'
+  ovos.documents.rescan.response:
+    when: answers ovos.documents.rescan
+  ovos.documents.sources.response:
+    when: answers ovos.documents.sources
+    data: '{error}'
+  ovos.documents.upload.response:
+    when: answers ovos.documents.upload
+    data: '{error, ok, received}'
+listens:
+  ovos.common_reading.fetch_content.{self.skill_id}:
+    does: fetches the text of the chosen item
+  ovos.common_reading.ping:
+    does: answers with ovos.common_reading.pong
+  ovos.common_reading.search:
+    does: searches its collection for what was asked to be read
+  ovos.common_reading.vocabulary.get:
+    does: announces the words its collections can be asked for by
+  ovos.documents.delete:
+    does: 'control panel: deletes an uploaded document'
+    data: id of an uploaded document
+    reply: as list, or error
+  ovos.documents.list:
+    does: 'control panel: lists the documents found and uploaded'
+    reply: documents (id, title, author, name, kind, source, custom_title, modified, uploaded; newest first), upload_folder,
+      folders, urls, formats
+  ovos.documents.rename:
+    does: 'control panel: gives a document the title it is read by'
+    data: id, title ("" = back to the automatic title)
+    reply: ok
+  ovos.documents.rescan:
+    does: 'control panel: looks through the folders and addresses again'
+    reply: as list
+  ovos.documents.sources:
+    does: 'control panel: saves the folders and addresses to read from, and looks at once'
+    data: folders, urls (lists, or text with one per line)
+    reply: as list, after saving them in the settings and looking again, or error
+  ovos.documents.upload:
+    does: 'control panel: takes an uploaded document, in parts'
+    data: 'a file in parts: upload (one id), name, part (from 0), parts, data (base64), title'
+    reply: ok for a part; for the last, as list with document; or error
