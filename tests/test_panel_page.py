@@ -33,7 +33,8 @@ def test_the_page_names_files_that_exist_and_its_own_messages():
 def test_the_page_speaks_every_language_the_skill_does():
     files = {p.parent.name: json.loads(p.read_text(encoding="utf-8"))
              for p in (ROOT / "locale").glob("*/controlpanel.json")}
-    assert set(files) == {p.name for p in (ROOT / "locale").iterdir() if p.is_dir()}
+    # a language with only some texts yet (OVOS Localize sends one file at a time) has no skill.json
+    assert set(files) == {p.parent.name for p in (ROOT / "locale").glob("*/skill.json")}
     keys = set(files["en-US"])
     for lang, table in files.items():
         assert set(table) == keys, lang
