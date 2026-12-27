@@ -45,7 +45,7 @@ The settings are in `~/.config/mycroft/skills/ovos-skill-documents.emkay-voice/s
 |---|---|---|
 | `folders` | `[]` | Folders on the device to read documents from, with their subfolders |
 | `urls` | `[]` | Web addresses: a document, or a page that links to documents |
-| `rescan_minutes` | `10` | Look for new documents this often, in minutes. `"0"`, with the quotes, is only at start |
+| `rescan_minutes` | `10` | Look for new documents this often, in minutes. `0` is only at start |
 
 For example, a folder of your own, and a letter on the net:
 

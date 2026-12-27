@@ -219,3 +219,10 @@ def test_sources_leave_out_what_was_not_sent(skill, docs):
     ask(bus, skill_module.DOCUMENTS_SOURCES, {"urls": ["https://example.com/b.pdf"]})
     assert s.settings["folders"] == str(docs)
     assert s.settings["urls"] == "https://example.com/b.pdf"
+
+
+@pytest.mark.parametrize("value,every", [(None, 600), ("", 600), (5, 300), ("5", 300), (0, None), ("0", None)])
+def test_how_often_it_looks_for_new_documents(tmp_path, monkeypatch, value, every):
+    s, _ = make_skill(tmp_path, monkeypatch, {} if value is None else {"rescan_minutes": value})
+    calls = s.schedule_repeating_event.call_args_list
+    assert [c.args[2] for c in calls] == ([] if every is None else [every])

@@ -175,9 +175,14 @@ class DocumentsSkill(OVOSSkill):
         self.settings_change_callback = self.rescan
         self.rescan(announce=False)
         self._announce_vocabulary()
-        minutes = float(self.settings.get("rescan_minutes") or RESCAN_MINUTES)
+        minutes = self._rescan_minutes()
         if minutes > 0:
             self.schedule_repeating_event(self.rescan, None, minutes * 60, name="rescan")
+
+    def _rescan_minutes(self):
+        """How often to look for new documents; 0 is only at start, empty is the default."""
+        value = self.settings.get("rescan_minutes")
+        return RESCAN_MINUTES if value in (None, "") else float(value)
 
     # --- sources -------------------------------------------------------------------------
 
