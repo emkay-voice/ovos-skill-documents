@@ -24,7 +24,7 @@ translated.
 
 ## Where it finds documents
 
-In the skill's settings, one per line:
+In the control panel, one per line:
 
 - **Folders** on the device, read with their subfolders (`~/Documents/Reading`, `/media/usb/books`, ...).
 - **Urls**: a url to a document (`https://example.com/letter.pdf`) is that document. Any other url is fetched as a
@@ -32,10 +32,36 @@ In the skill's settings, one per line:
   one url per line, and every link to a document becomes one.
 
 The skill's own **upload folder** (`uploads` in its data folder) is always read too. It looks for new documents every
-10 minutes (`rescan_minutes`, 0 = only at start).
+10 minutes.
 
 Nothing is fetched from the internet unless you add a url. A url's document is fetched when it is read (at most once
 a day; its text is kept), not when the skill looks for documents.
+
+## Without the control panel
+
+The settings are in `~/.config/mycroft/skills/ovos-skill-documents.emkay-voice/settings.json`:
+
+| Setting | Default | What it does |
+|---|---|---|
+| `folders` | `[]` | Folders on the device to read documents from, with their subfolders |
+| `urls` | `[]` | Web addresses: a document, or a page that links to documents |
+| `rescan_minutes` | `10` | Look for new documents this often, in minutes. `"0"`, with the quotes, is only at start |
+
+For example, a folder of your own, and a letter on the net:
+
+```json
+{
+  "folders": [
+    "~/Documents/Reading"
+  ],
+  "urls": [
+    "https://example.com/letter.pdf"
+  ]
+}
+```
+
+OpenVoiceOS makes the file the first time the skill runs: add your lines inside its `{ }` and keep
+the rest. Changes work at once.
 
 ## What a document is called
 
